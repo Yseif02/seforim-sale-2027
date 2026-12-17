@@ -129,13 +129,11 @@ nav button{background:#fff}nav .on,nav .on:hover{background:#182e49;border-color
 section{container-type:inline-size}
 #results.grid{
  display:grid;
- grid-template-columns:repeat(3,minmax(0,310px));
- justify-content:space-evenly;
+ grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
  gap:14px;
 }
-/* Four 280px cards plus three 14px gaps. */
-@container (min-width:1162px){
- #results.grid{grid-template-columns:repeat(4,minmax(0,310px))}
+@container (width < 574px){
+ #results.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .grid>p{grid-column:1/-1}
 .grid .item{width:100%;min-width:0;min-height:275px;flex-direction:column;align-items:stretch;flex-wrap:nowrap;margin:0;padding:17px;gap:13px}
@@ -149,7 +147,7 @@ section{container-type:inline-size}
 .grid .warn{margin-top:6px}
 .grid .step{justify-content:center}
 .grid .primary{padding:8px 12px}
-@media(max-width:1130px){#results.grid{grid-template-columns:repeat(2,minmax(0,310px))}}
+
 @media(max-width:990px){
  .grid .item{aspect-ratio:auto;min-height:0;padding:16px}
  .grid .info{flex:1 0 auto}
