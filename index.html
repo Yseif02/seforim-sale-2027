@@ -124,6 +124,10 @@ nav button{background:#fff}nav .on,nav .on:hover{background:#182e49;border-color
 #query{padding-left:46px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23455d79' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") no-repeat 15px center}
 #query::placeholder{color:#607189}
 .primary{padding:10px 16px}
+@media(min-width:991px){
+ .mast .actions,.shelf{width:clamp(328px,24%,396px)}
+ .mast .actions{justify-content:center}
+}
 @media(max-width:990px){.shelf{display:none}}
 @media(max-width:760px){.logo{width:155px}.mast .actions{flex-direction:column-reverse;gap:6px;align-items:flex-end}#export{font-size:12px}#cart{padding:9px;font-size:12px}.hero .wrap{padding:18px 0}.year{font-size:10px}h1{font-size:clamp(23px,7vw,31px)}#query{font-size:14px;padding-left:38px;background-position:10px center}h3{font-size:18px}nav button{font-size:11px;padding:7px 8px}}
 section{container-type:inline-size}
@@ -171,7 +175,7 @@ section{container-type:inline-size}
 <svg class=mast-books viewBox="0 0 360 136" aria-hidden="true" fill="currentColor"><path d="M0 136V46h18v90zm25 0V19h25v117zm35 0V64h13v72zm27 0V30h10v106zm52 0L106 43l16-6 34 99zm26 0V4h20v132zm29 0V58h34v78zm42 0V26h19v110zm30 0V43h11v93zm21 0V0h25v136zm34 0V32h34v104z"/><path stroke="#e2efff" stroke-width="4" d="M25 34h25M25 42h25M165 107h20M194 75h34M287 17h25M287 27h25M321 117h34"/></svg>
 <div class=actions><button id=export title="Download all matching listings as CSV"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>Export catalog</button><button id=cart></button></div></div></div>
 <div class=hero><div class=wrap><div class=year>2027 CATALOG FOR</div>
-<svg class=shelf viewBox="0 0 360 136" aria-hidden="true" fill="currentColor"><path d="M0 136V46h18v90zm25 0V19h25v117zm35 0V64h13v72zm27 0V30h10v106zm52 0L106 43l16-6 34 99zm26 0V4h20v132zm29 0V58h34v78zm42 0V26h19v110zm30 0V43h11v93zm21 0V0h25v136zm34 0V32h34v104z"/><path stroke="#182e49" stroke-width="4" d="M25 34h25M25 42h25M165 107h20M194 75h34M287 17h25M287 27h25M321 117h34"/></svg>
+<svg class=shelf viewBox="0 0 355 136" aria-hidden="true" fill="currentColor"><path d="M0 136V46h18v90zm25 0V19h25v117zm35 0V64h13v72zm27 0V30h10v106zm52 0L106 43l16-6 34 99zm26 0V4h20v132zm29 0V58h34v78zm42 0V26h19v110zm30 0V43h11v93zm21 0V0h25v136zm34 0V32h34v104z"/><path stroke="#182e49" stroke-width="4" d="M25 34h25M25 42h25M165 107h20M194 75h34M287 17h25M287 27h25M321 117h34"/></svg>
 <h1>Shuls &amp; Batei Midrash</h1></div></div></header>
 <main><nav id=nav aria-label=Sections></nav><div id=request><div class=row><h2>My request</h2><div class=actions><button id=csv class=primary>Download CSV</button><button id=print>Print / PDF</button><button id=clear>Clear list</button></div></div><p>Save your list for the sale. No order is submitted here.</p></div>
 <div class=layout><aside><div class=row><h2>Filters</h2><button class=plain id=reset>Reset all</button></div><div id=filters></div></aside>
