@@ -113,7 +113,7 @@ header{border:0}
 .shelf{position:absolute;bottom:0;right:0;width:30%;max-height:92%;color:#75b3ff;opacity:.23}
 .year,.kicker{text-transform:uppercase;letter-spacing:1.1px;font-size:11px;font-weight:700}
 .year{color:#b0d5ff;letter-spacing:2px;font-size:12px}
-h1{margin:6px 0 8px;font-size:clamp(28px,4vw,50px);letter-spacing:-.03em}
+h1{margin:6px 0 0;font-size:clamp(28px,4vw,50px);letter-spacing:-.03em}
 h2{font-size:21px}h3{font-size:20px;letter-spacing:-.02em;color:#142941}
 h3[dir=rtl]{font-size:22px;letter-spacing:0}
 nav button{background:#fff}nav .on,nav .on:hover{background:#182e49;border-color:#182e49}
@@ -130,7 +130,7 @@ nav button{background:#fff}nav .on,nav .on:hover{background:#182e49;border-color
 <div class=actions><a class=excel download href="Catalog.xlsx"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>Download Excel</a><button id=cart></button></div></div></div>
 <div class=hero><div class=wrap><div class=year>2027 Institutional Catalog</div>
 <svg class=shelf viewBox="0 0 360 136" aria-hidden="true" fill="currentColor"><path d="M0 136V46h18v90zm25 0V19h25v117zm35 0V64h13v72zm27 0V30h10v106zm52 0L106 43l16-6 34 99zm26 0V4h20v132zm29 0V58h34v78zm42 0V26h19v110zm30 0V43h11v93zm21 0V0h25v136zm34 0V32h34v104z"/><path stroke="#182e49" stroke-width="4" d="M25 34h25M25 42h25M165 107h20M194 75h34M287 17h25M287 27h25M321 117h34"/></svg>
-<h1>Shuls &amp; Batei Midrash</h1><div class=sub id=subtitle></div></div></div></header>
+<h1>Shuls &amp; Batei Midrash</h1></div></div></header>
 <main><nav id=nav aria-label=Sections></nav><div id=request><div class=row><h2>My request</h2><div class=actions><button id=csv class=primary>Download CSV</button><button id=print>Print / PDF</button><button id=clear>Clear list</button></div></div><p>Save your list for the sale. No order is submitted here.</p></div>
 <div class=layout><aside><div class=row><h2>Filters</h2><button class=plain id=reset>Reset all</button></div><div id=filters></div></aside>
 <section><input id=query type=search aria-label="Search the catalog" placeholder="Search by title, series, ISBN or ID" dir=auto><div class=row id=bar><strong id=count aria-live=polite></strong><div class=actions><button id=export>Export results</button><select id=sort aria-label="Sort listings"><option value="">Catalog order</option><option value=title>Title A–Z</option><option value=category>Category</option><option value=vendor>Vendor</option></select></div></div>
@@ -144,7 +144,6 @@ try{qty=JSON.parse(localStorage.getItem(key))||{}}catch{}
 const norm=t=>t.normalize('NFKD').toLowerCase().replace(/[\u0591-\u05bd\u05bf-\u05c2\u05c4\u05c5\u05c7'’"״׳“”]/g,'').replace(/(\d)[- ](?=\d)/g,'$1').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
 const synonyms=['gemara gemarah shas גמרא שס talmud bavli','chumash chumosh חומש','siddur sidur siddurim סידור סדור','halacha halakha הלכה','teshuvos teshuvot shut שות','mesivta metivta mestivtah mesivta מתיבתא','peninim pninim פנינים','mishnah mishna mishnayos משניות','tehillim tehilim תהילים תהלים','shabbos shabbat שבת','ashkenaz ashkenazi אשכנז','sefarad sefard sfard','berachos brachos bruchos ברכות','machzor machzorim mahzor מחזור','rambam רמבם','yerushalmi ירושלמי','tanach tanakh תנך','tikkun tikun תיקון תקון','haggadah haggados הגדה','oz עוז','vehadar והדר'].map(x=>x.split(' '))
 for(let b of books){let s=norm(Object.values(b).join(' '));b.search=s+' '+synonyms.filter(g=>g.some(w=>(' '+s+' ').includes(' '+w+' '))).flat().join(' ')}
-$('subtitle').textContent=num(books.length)+' listings across '+new Set(books.map(x=>x.category)).size+' categories. Sale prices and availability are pending.'
 $('nav').innerHTML=areas.map((v,i)=>'<button onclick="choose('+i+')">'+v+'</button>').join('')
 $('filters').innerHTML=Object.entries(fields).map(([k,v])=>'<div><label for="'+k+'">'+v+'</label><select id="'+k+'"></select></div>').join('')
 function choose(i){area=i;for(let k in fields)$(k).value='';refresh()}
