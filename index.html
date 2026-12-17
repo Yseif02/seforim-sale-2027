@@ -143,11 +143,7 @@ let qty={},list=false,area=0,page=0,filtered=[],per=36
 try{qty=JSON.parse(localStorage.getItem(key))||{}}catch{}
 const norm=t=>t.normalize('NFKD').toLowerCase().replace(/[\u0591-\u05bd\u05bf-\u05c2\u05c4\u05c5\u05c7'’"״׳“”]/g,'').replace(/(\d)[- ](?=\d)/g,'$1').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
 const synonyms=['gemara gemarah shas גמרא שס talmud bavli','chumash chumosh חומש','siddur sidur siddurim סידור סדור','halacha halakha הלכה','teshuvos teshuvot shut שות','mesivta metivta mestivtah mesivta מתיבתא','peninim pninim פנינים','mishnah mishna mishnayos משניות','tehillim tehilim תהילים תהלים','shabbos shabbat שבת','ashkenaz ashkenazi אשכנז','sefarad sefard sfard','berachos brachos bruchos ברכות','machzor machzorim mahzor מחזור','rambam רמבם','yerushalmi ירושלמי','tanach tanakh תנך','tikkun tikun תיקון תקון','haggadah haggados הגדה','oz עוז','vehadar והדר'].map(x=>x.split(' '))
-const responsa='SHU"T/שו״ת',library='Beis midrash library'
-for(let b of books){
- if(b.category==='Shailos U’Teshuvos') b.category=responsa
- let s=norm(Object.values(b).join(' ')+(b.category===responsa?' Shailos U’Teshuvos Uteshivus Uteshuvot Responsa '+library:''));
- b.search=s+' '+synonyms.filter(g=>g.some(w=>(' '+s+' ').includes(' '+w+' '))).flat().join(' ')}
+for(let b of books){let s=norm(Object.values(b).join(' '));b.search=s+' '+synonyms.filter(g=>g.some(w=>(' '+s+' ').includes(' '+w+' '))).flat().join(' ')}
 $('nav').innerHTML=areas.map((v,i)=>'<button onclick="choose('+i+')">'+v+'</button>').join('')
 $('filters').innerHTML=Object.entries(fields).map(([k,v])=>'<div><label for="'+k+'">'+v+'</label><select id="'+k+'"></select></div>').join('')
 function choose(i){area=i;for(let k in fields)$(k).value='';refresh()}
@@ -156,7 +152,7 @@ function totals(){let n=books.reduce((s,b)=>s+(qty[b.id]||0),0);$('cart').textCo
 function draw(){
  document.body.classList.toggle('list',list)
  Array.from($('nav').children).forEach((el,i)=>{el.className=area==i?'on':'';el.setAttribute('aria-pressed',area==i)})
- let words=norm($('query').value).split(' '),keys=Object.keys(fields),base=books.filter(b=>(!area||b.area===areas[area]||(areas[area]===library&&b.category===responsa))&&words.every(w=>b.search.includes(w)))
+ let words=norm($('query').value).split(' '),keys=Object.keys(fields),base=books.filter(b=>(!area||b.area===areas[area])&&words.every(w=>b.search.includes(w)))
  let match=(b,skip)=>keys.every(k=>k==skip||!$(k).value||b[k]===$(k).value)
  if(!list)for(let k of keys){let sel=$(k),val=sel.value,counts=new Map();for(let b of base)if(b[k]&&match(b,k))counts.set(b[k],1+(counts.get(b[k])||0));if(val&&!counts.has(val))counts.set(val,0)
  sel.replaceChildren(new Option('All',''),...Array.from(counts.keys()).sort().map(x=>new Option(x+' ('+counts.get(x)+')',x)));sel.value=val}
