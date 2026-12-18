@@ -274,19 +274,47 @@ $('query').oninput=refresh;$('filters').onchange=refresh;$('sort').onchange=refr
 $('reset').onclick=()=>{$('query').value='';$('sort').value='';choose(0)}
 $('cart').onclick=()=>{list=!list;refresh();scrollTo(0,0)}
 $('clear').onclick=()=>{if(confirm('Remove every title from your request?')){qty={};save()}}
-$('email-list').onclick=()=>{
- const selected=books.filter(b=>qty[b.id]>0)
- if(!selected.length)return
- const lines=selected.map(b=>qty[b.id]+' × '+b.title+' ('+b.id+(b.isbn?', ISBN '+b.isbn:'')+')')
- const subject=encodeURIComponent('2027 Seforim Sale — Shul or Beis Midrash request')
- const body=encodeURIComponent(['Hello,','','I would like to inquire about the following seforim:','',...lines,'','Thank you'].join('\r\n'))
- window.location.href='mailto:seif@theseforimsale.com?subject='+subject+'&body='+body
-}
-$('csv').onclick=$('export').onclick=()=>{
+function requestCsv(selection){
  const cols=['id','title','alt','category','series','vendor','isbn','format','nusach','size','language','status','price','quantity']
- const lines=[cols,...filtered.map(b=>cols.map(k=>k=='quantity'?qty[b.id]||'':b[k]))]
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.map(row=>row.map(x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=list?'Seforim-request.csv':'Seforim-catalog.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ const lines=[cols,...selection.map(b=>cols.map(k=>k==='quantity'?qty[b.id]||'':b[k]))]
+ return '\ufeff'+lines.map(row=>row.map(x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')
 }
-onbeforeprint=()=>{$('printlist').innerHTML='<h1>YU Seforim Sale 2027 — '+(list?'My request':'Catalog')+'</h1>'+filtered.map(b=>'<article>'+(qty[b.id]?qty[b.id]+' × ':'')+'<bdi>'+esc(b.title)+'</bdi><br><small>'+esc([b.id,b.vendor,b.series,b.nusach,b.isbn,b.price?'$'+b.price:''].filter(Boolean).join(' / '))+'</small></article>').join('')}
+function downloadFile(name,content,type){
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([content],{type}))
+ link.download=name
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+}
+function printableList(selection,isRequest){
+ return '<h1>'+(isRequest?'Request':'YU Seforim Sale 2027 — Catalog')+'</h1>'+selection.map(b=>
+  '<article>'+(qty[b.id]?qty[b.id]+' × ':'')+'<bdi>'+esc(b.title)+'</bdi><br><small>'+
+  esc([b.id,b.vendor,b.series,b.nusach,b.isbn,b.price?'$'+b.price:''].filter(Boolean).join(' / '))+
+  '</small></article>').join('')
+}
+function emailAttachment(name,type,content){
+ const bytes=new TextEncoder().encode(content)
+ let binary=''
+ for(const byte of bytes)binary+=String.fromCharCode(byte)
+ const encoded=btoa(binary).match(/.{1,76}/g).join('\r\n')
+ return ['Content-Type: '+type+'; name="'+name+'"','Content-Disposition: attachment; filename="'+name+'"','Content-Transfer-Encoding: base64','',encoded]
+}
+$('email-list').onclick=()=>{
+ const selected=filtered
+ if(!selected.length)return
+ const boundary='seforim-request-2027'
+ const printCopy='<!doctype html><html lang="en"><meta charset="utf-8"><title>Request</title><style>body{font:15px system-ui;margin:2rem}article{padding:.6rem 0;border-bottom:1px solid #aaa;break-inside:avoid}</style><body>'+printableList(selected,true)+'</body></html>'
+ const draft=[
+  'X-Unsent: 1','To: seif@theseforimsale.com','Subject: 2027 Seforim Sale - Shul or Beis Midrash request',
+  'MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+boundary+'"','',
+  '--'+boundary,'Content-Type: text/plain; charset=utf-8','','Hello,','','I would like to inquire about the following list.','','Thank you,','',
+  '--'+boundary,...emailAttachment('Seforim-request.csv','text/csv; charset=utf-8',requestCsv(selected)),
+  '--'+boundary,...emailAttachment('Seforim-request-print.html','text/html; charset=utf-8',printCopy),
+  '--'+boundary+'--',''
+ ].join('\r\n')
+ downloadFile('Seforim-request.eml',draft,'message/rfc822')
+}
+$('csv').onclick=$('export').onclick=()=>downloadFile(list?'Seforim-request.csv':'Seforim-catalog.csv',requestCsv(filtered),'text/csv;charset=utf-8')
+onbeforeprint=()=>{$('printlist').innerHTML=printableList(filtered,list)}
 $('print').onclick=()=>print();draw()
 </script></html>
